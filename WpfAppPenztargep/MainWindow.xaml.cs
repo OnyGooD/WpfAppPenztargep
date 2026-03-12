@@ -22,18 +22,16 @@ namespace WpfAppPenztargep
         public MainWindow()
         {
             InitializeComponent();
-            geza.Rogzit(12430, 'k');
-            geza.Rogzit(3425, 'b');
-            geza.Rogzit(430, 'k');
-            geza.Rogzit(45630, 'k');
-            
-            kiiro.Items.Add(geza.TetelekSzama());
+            //geza.Rogzit(12430, 'k');
+            //geza.Rogzit(3425, 'b');
+            //geza.Rogzit(430, 'k');
+            //geza.Rogzit(45630, 'k');
 
-            kiiro.Items.Add(geza.NapiKeszpenzesForgalom());
+            //kiiro.Items.Add(geza.TetelekSzama());
 
-            File.WriteAllLines("forgalom.txt",geza.GetCSVLine());
+            //kiiro.Items.Add(geza.NapiKeszpenzesForgalom());
 
-
+            //File.WriteAllLines("forgalom.txt",geza.GetCSVLine());
         }
 
         private void btnRogzit_Click(object sender, RoutedEventArgs e)
@@ -53,6 +51,11 @@ namespace WpfAppPenztargep
 
             geza.Rogzit(osszeg, fizetesKiiras);
             kiiro.Items.Add(geza.Listazas(osszeg, fizetesKiiras));
+
+            lbForgalom.Content = geza.NapiForgalom();
+            lbBank.Content = geza.NapiBankartyasForgalom();
+            lbKesz.Content = geza.NapiKeszpenzesForgalom();
+
         }
     }
 }

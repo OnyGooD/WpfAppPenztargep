@@ -34,11 +34,11 @@ namespace WpfAppPenztargep.Models
         {
             if (fizetesiMod == 'k')
             {
-                return $"{osszeg}Ft - Készpénz";
+                return $"{osszeg} Ft - Készpénz";
             }
             else
             {
-                return $"{osszeg}Ft - Bankkártya";
+                return $"{osszeg} Ft - Bankkártya";
             }
             
         }
